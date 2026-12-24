@@ -1,0 +1,40 @@
+{
+  "name": "rufuf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified retail POS, ERP and e-commerce platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @rufuf/shared && npm run generate && npm run build -w @rufuf/api && npm run build -w @rufuf/web",
+    "generate": "npm run generate -w @rufuf/api",
+    "dev": "npm run build -w @rufuf/shared && npm run dev -w @rufuf/api",
+    "start": "node apps/api/dist/main.js",
+    "migrate": "node apps/api/scripts/migrate.mjs",
+    "seed": "node apps/api/dist/seed-cli.js",
+    "test": "npm run test:unit && npm run test:int",
+    "test:unit": "npm test -w @rufuf/shared",
+    "test:int": "npm test -w @rufuf/api",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
+    "backup": "bash scripts/backup.sh",
+    "restore": "bash scripts/restore.sh",
+    "docs:api": "NODE_ENV=test node apps/api/dist/openapi.js > docs/openapi.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "@zxing/library": "^0.23.0",
+    "sharp": "^0.35.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "mysql2": "^3.24.7"
+  }
+}

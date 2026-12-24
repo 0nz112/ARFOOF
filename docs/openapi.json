@@ -1,0 +1,6155 @@
+{
+ "openapi": "3.0.0",
+ "paths": {
+  "/api/health": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "HealthController_get",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "فحص الجاهزية",
+    "tags": [
+     "Health"
+    ]
+   }
+  },
+  "/api/auth/status": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "AuthController_status",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "هل يحتاج النظام إلى الإعداد الأول؟",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/auth/setup": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "AuthController_setup",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "storeNameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])$"
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "login": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9@._+-]+$"
+         },
+         "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+         },
+         "demo": {
+          "default": false,
+          "type": "boolean"
+         },
+         "setupCode": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "storeName",
+         "slug",
+         "ownerName",
+         "login",
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "الإعداد الأول: إنشاء المتجر وحساب المالك (مرة واحدة)",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "AuthController_login",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "login": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         },
+         "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "login",
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تسجيل الدخول",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "description": "Access: auth",
+    "operationId": "AuthController_logout",
+    "parameters": [],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تسجيل الخروج",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AuthController_me",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "المستخدم الحالي وصلاحياته وإعدادات المتجر",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/auth/password": {
+   "post": {
+    "description": "Access: auth",
+    "operationId": "AuthController_password",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "current": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "next": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "current",
+         "next"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تغيير كلمة المرور",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/files": {
+   "post": {
+    "description": "Access: products.create | products.edit | settings.manage",
+    "operationId": "FilesController_upload",
+    "parameters": [],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "رفع صورة (multipart: file)",
+    "tags": [
+     "Files"
+    ]
+   }
+  },
+  "/api/files/{id}": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "FilesController_get",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "w",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "قراءة صورة. w = 160 | 400 | 800",
+    "tags": [
+     "Files"
+    ]
+   }
+  },
+  "/api/products": {
+   "get": {
+    "description": "Access: products.view",
+    "operationId": "CatalogController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "قائمة المنتجات. q, category, brand, status, online, stock=low|out, page, size",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "post": {
+    "description": "Access: products.create",
+    "operationId": "CatalogController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "slug": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "shortDesc": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "description": {
+          "default": "",
+          "type": "string",
+          "maxLength": 10000
+         },
+         "categoryId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "brandId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "brandName": {
+          "type": "string",
+          "maxLength": 100
+         },
+         "supplierId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "status": {
+          "default": "ACTIVE",
+          "type": "string",
+          "enum": [
+           "ACTIVE",
+           "DRAFT",
+           "ARCHIVED"
+          ]
+         },
+         "isOnline": {
+          "default": false,
+          "type": "boolean"
+         },
+         "isFeatured": {
+          "default": false,
+          "type": "boolean"
+         },
+         "unit": {
+          "default": "قطعة",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+         },
+         "minStock": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "trackExpiry": {
+          "default": false,
+          "type": "boolean"
+         },
+         "openingExpiry": {
+          "nullable": true
+         },
+         "weightGrams": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "dimensions": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "seoTitle": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "seoDescription": {
+          "default": "",
+          "type": "string",
+          "maxLength": 400
+         },
+         "images": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 64
+          }
+         },
+         "variants": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "sku": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "color": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "colorHex": {
+             "default": "",
+             "anyOf": [
+              {
+               "type": "string",
+               "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+               "type": "string",
+               "enum": [
+                ""
+               ]
+              }
+             ]
+            },
+            "size": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "costPrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "price": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "wholesalePrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "salePrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "isActive": {
+             "default": true,
+             "type": "boolean"
+            },
+            "barcodes": {
+             "default": [],
+             "maxItems": 20,
+             "type": "array",
+             "items": {
+              "type": "string",
+              "maxLength": 80
+             }
+            },
+            "generateBarcode": {
+             "default": false,
+             "type": "boolean"
+            },
+            "openingQty": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            }
+           },
+           "required": [
+            "price"
+           ]
+          }
+         },
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "nameAr",
+         "variants"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة منتج، ويظهر في المتجر فوراً إذا كان isOnline",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/products/lookup": {
+   "get": {
+    "description": "Access: products.view",
+    "operationId": "CatalogController_lookup",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "البحث عن نسخة منتج بالباركود",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/products/export": {
+   "get": {
+    "description": "Access: reports.export",
+    "operationId": "CatalogController_export",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تصدير المنتجات. format=xlsx|csv",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/products/import": {
+   "post": {
+    "description": "Access: products.create",
+    "operationId": "CatalogController_import",
+    "parameters": [
+     {
+      "name": "dryRun",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "استيراد منتجات من Excel أو CSV (multipart: file). dryRun=1 للفحص فقط",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/products/{id}": {
+   "get": {
+    "description": "Access: products.view",
+    "operationId": "CatalogController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "منتج واحد",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "put": {
+    "description": "Access: products.edit | products.price",
+    "operationId": "CatalogController_update",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "slug": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "shortDesc": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "description": {
+          "default": "",
+          "type": "string",
+          "maxLength": 10000
+         },
+         "categoryId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "brandId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "brandName": {
+          "type": "string",
+          "maxLength": 100
+         },
+         "supplierId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "status": {
+          "default": "ACTIVE",
+          "type": "string",
+          "enum": [
+           "ACTIVE",
+           "DRAFT",
+           "ARCHIVED"
+          ]
+         },
+         "isOnline": {
+          "default": false,
+          "type": "boolean"
+         },
+         "isFeatured": {
+          "default": false,
+          "type": "boolean"
+         },
+         "unit": {
+          "default": "قطعة",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+         },
+         "minStock": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "trackExpiry": {
+          "default": false,
+          "type": "boolean"
+         },
+         "openingExpiry": {
+          "nullable": true
+         },
+         "weightGrams": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "dimensions": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "seoTitle": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "seoDescription": {
+          "default": "",
+          "type": "string",
+          "maxLength": 400
+         },
+         "images": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 64
+          }
+         },
+         "variants": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "sku": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "color": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "colorHex": {
+             "default": "",
+             "anyOf": [
+              {
+               "type": "string",
+               "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              {
+               "type": "string",
+               "enum": [
+                ""
+               ]
+              }
+             ]
+            },
+            "size": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            },
+            "costPrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "price": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "wholesalePrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "salePrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "isActive": {
+             "default": true,
+             "type": "boolean"
+            },
+            "barcodes": {
+             "default": [],
+             "maxItems": 20,
+             "type": "array",
+             "items": {
+              "type": "string",
+              "maxLength": 80
+             }
+            },
+            "generateBarcode": {
+             "default": false,
+             "type": "boolean"
+            },
+            "openingQty": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            }
+           },
+           "required": [
+            "price"
+           ]
+          }
+         },
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "nameAr",
+         "variants"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل منتج",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "delete": {
+    "description": "Access: products.delete",
+    "operationId": "CatalogController_remove",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف منتج، أو أرشفته إن كانت له حركات سابقة",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/products/bulk": {
+   "post": {
+    "description": "Access: products.edit | products.price",
+    "operationId": "CatalogController_bulk",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "minItems": 1,
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 64
+          }
+         },
+         "price": {
+          "type": "object",
+          "properties": {
+           "field": {
+            "type": "string",
+            "enum": [
+             "price",
+             "salePrice",
+             "wholesalePrice"
+            ]
+           },
+           "mode": {
+            "type": "string",
+            "enum": [
+             "set",
+             "percent",
+             "amount"
+            ]
+           },
+           "value": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+           },
+           "roundTo": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000000
+           }
+          },
+          "required": [
+           "field",
+           "mode",
+           "value"
+          ]
+         },
+         "clearSale": {
+          "type": "boolean"
+         },
+         "isOnline": {
+          "type": "boolean"
+         },
+         "status": {
+          "type": "string",
+          "enum": [
+           "ACTIVE",
+           "DRAFT",
+           "ARCHIVED"
+          ]
+         },
+         "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "ids"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل جماعي للأسعار أو الحالة أو النشر أو القسم",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/variants/{id}/barcode": {
+   "post": {
+    "description": "Access: products.edit | products.create",
+    "operationId": "CatalogController_genBarcode",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "توليد باركود داخلي Code 128 لنسخة بلا باركود",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/categories": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "CatalogController_cats",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الأقسام",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "post": {
+    "description": "Access: products.edit | products.create",
+    "operationId": "CatalogController_addCat",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "parentId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "sort": {
+          "default": 0,
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "imageId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "nameAr"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة قسم",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/categories/{id}": {
+   "put": {
+    "description": "Access: products.edit",
+    "operationId": "CatalogController_setCat",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "parentId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "sort": {
+          "default": 0,
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "imageId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "nameAr"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل قسم",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "delete": {
+    "description": "Access: products.delete",
+    "operationId": "CatalogController_delCat",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف قسم",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/brands": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "CatalogController_brands",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "العلامات التجارية",
+    "tags": [
+     "Catalog"
+    ]
+   },
+   "post": {
+    "description": "Access: products.edit | products.create",
+    "operationId": "CatalogController_addBrand",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة علامة تجارية",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/brands/{id}": {
+   "delete": {
+    "description": "Access: products.delete",
+    "operationId": "CatalogController_delBrand",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف علامة تجارية",
+    "tags": [
+     "Catalog"
+    ]
+   }
+  },
+  "/api/inventory": {
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "أرصدة المخزون: فعلي ومحجوز ومتاح. warehouse, q, filter=low|out|expiring",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/summary": {
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_summary",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "ملخص: القيمة والتنبيهات والصلاحية",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/movements": {
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_movements",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "سجل حركات المخزون. variant, type, warehouse, from, to",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/adjust": {
+   "post": {
+    "description": "Access: inventory.manage",
+    "operationId": "InventoryController_adjust",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "ADJUSTMENT",
+           "DAMAGE",
+           "LOSS",
+           "OPENING"
+          ]
+         },
+         "reason": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": -1000000000,
+             "maximum": 1000000000
+            },
+            "mode": {
+             "default": "delta",
+             "type": "string",
+             "enum": [
+              "delta",
+              "set"
+             ]
+            },
+            "expiresAt": {
+             "nullable": true
+            },
+            "batchNo": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         }
+        },
+        "required": [
+         "type",
+         "reason",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إدخال أو إخراج أو تسوية أو تالف أو مفقود، لصنف أو لمجموعة",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/transfers": {
+   "post": {
+    "description": "Access: inventory.manage",
+    "operationId": "InventoryController_transfer",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "fromId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "toId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         }
+        },
+        "required": [
+         "fromId",
+         "toId",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "نقل بين المخازن والفروع",
+    "tags": [
+     "Inventory"
+    ]
+   },
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_transfers",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "سجل التحويلات",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/counts": {
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_counts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "جلسات الجرد",
+    "tags": [
+     "Inventory"
+    ]
+   },
+   "post": {
+    "description": "Access: inventory.manage",
+    "operationId": "InventoryController_startCount",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "بدء جرد",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/counts/{id}": {
+   "get": {
+    "description": "Access: inventory.view",
+    "operationId": "InventoryController_getCount",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تفاصيل جرد",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/counts/{id}/items": {
+   "post": {
+    "description": "Access: inventory.manage",
+    "operationId": "InventoryController_countItem",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "variantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "qty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "mode": {
+          "default": "add",
+          "type": "string",
+          "enum": [
+           "add",
+           "set"
+          ]
+         }
+        },
+        "required": [
+         "variantId",
+         "qty"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تسجيل كمية معدودة. mode=add مع كل قراءة باركود، set للإدخال اليدوي",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/inventory/counts/{id}/close": {
+   "post": {
+    "description": "Access: inventory.manage",
+    "operationId": "InventoryController_closeCount",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "action": {
+          "type": "string",
+          "enum": [
+           "apply",
+           "cancel"
+          ]
+         }
+        },
+        "required": [
+         "action"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "اعتماد الجرد (تسوية الفروقات) أو إلغاؤه",
+    "tags": [
+     "Inventory"
+    ]
+   }
+  },
+  "/api/pos/catalog": {
+   "get": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_catalog",
+    "parameters": [
+     {
+      "name": "ids",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "warehouse",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "منتجات الكاشير مع أرصدة مخزن الفرع (تُخزن محلياً للعمل دون إنترنت). ids لتحديث جزئي",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/sales": {
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80
+         },
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "customerId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 300,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            },
+            "unitPrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "discount": {
+             "nullable": true,
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "enum": [
+                "FIXED",
+                "PERCENT"
+               ]
+              },
+              "value": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 10000000000000
+              }
+             },
+             "required": [
+              "type",
+              "value"
+             ]
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         },
+         "discount": {
+          "nullable": true,
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "enum": [
+             "FIXED",
+             "PERCENT"
+            ]
+           },
+           "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000000000
+           }
+          },
+          "required": [
+           "type",
+           "value"
+          ]
+         },
+         "couponCode": {
+          "nullable": true,
+          "type": "string",
+          "maxLength": 40
+         },
+         "redeemPoints": {
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         "payments": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "method": {
+             "type": "string",
+             "enum": [
+              "CASH",
+              "CARD",
+              "ELECTRONIC"
+             ]
+            },
+            "amount": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "reference": {
+             "default": "",
+             "type": "string",
+             "maxLength": 100
+            }
+           },
+           "required": [
+            "method",
+            "amount"
+           ]
+          }
+         },
+         "onCredit": {
+          "default": false,
+          "type": "boolean"
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         }
+        },
+        "required": [
+         "idempotencyKey",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إتمام بيع: الفاتورة والدفع وخصم المخزون في معاملة واحدة. idempotencyKey يمنع التكرار",
+    "tags": [
+     "Sales"
+    ]
+   },
+   "get": {
+    "description": "Access: sales.view | pos.use",
+    "operationId": "SalesController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الفواتير. من لا يملك sales.view يرى فواتيره فقط",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/sales/sync": {
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_sync",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "sales": {
+          "minItems": 1,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "idempotencyKey": {
+             "type": "string",
+             "minLength": 8,
+             "maxLength": 80
+            },
+            "warehouseId": {
+             "nullable": true,
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "customerId": {
+             "nullable": true,
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "items": {
+             "minItems": 1,
+             "maxItems": 300,
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "variantId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+               },
+               "qty": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMinimum": true,
+                "maximum": 1000000000,
+                "multipleOf": 0.001
+               },
+               "unitPrice": {
+                "nullable": true,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000000000
+               },
+               "discount": {
+                "nullable": true,
+                "type": "object",
+                "properties": {
+                 "type": {
+                  "type": "string",
+                  "enum": [
+                   "FIXED",
+                   "PERCENT"
+                  ]
+                 },
+                 "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10000000000000
+                 }
+                },
+                "required": [
+                 "type",
+                 "value"
+                ]
+               }
+              },
+              "required": [
+               "variantId",
+               "qty"
+              ]
+             }
+            },
+            "discount": {
+             "nullable": true,
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "enum": [
+                "FIXED",
+                "PERCENT"
+               ]
+              },
+              "value": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 10000000000000
+              }
+             },
+             "required": [
+              "type",
+              "value"
+             ]
+            },
+            "couponCode": {
+             "nullable": true,
+             "type": "string",
+             "maxLength": 40
+            },
+            "redeemPoints": {
+             "default": 0,
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 9007199254740991
+            },
+            "payments": {
+             "default": [],
+             "maxItems": 10,
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "method": {
+                "type": "string",
+                "enum": [
+                 "CASH",
+                 "CARD",
+                 "ELECTRONIC"
+                ]
+               },
+               "amount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000000000000
+               },
+               "reference": {
+                "default": "",
+                "type": "string",
+                "maxLength": 100
+               }
+              },
+              "required": [
+               "method",
+               "amount"
+              ]
+             }
+            },
+            "onCredit": {
+             "default": false,
+             "type": "boolean"
+            },
+            "note": {
+             "default": "",
+             "type": "string",
+             "maxLength": 500
+            },
+            "soldAt": {},
+            "sessionId": {
+             "nullable": true,
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            }
+           },
+           "required": [
+            "idempotencyKey",
+            "items",
+            "soldAt"
+           ]
+          }
+         }
+        },
+        "required": [
+         "sales"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "مزامنة مبيعات سُجلت دون اتصال. كل فاتورة في معاملة مستقلة ونتيجة مستقلة",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/sales/{id}": {
+   "get": {
+    "description": "Access: sales.view | pos.use",
+    "operationId": "SalesController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "فاتورة واحدة",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/sales/{id}/pdf": {
+   "get": {
+    "description": "Access: sales.view | pos.use",
+    "operationId": "SalesController_pdf",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الفاتورة بصيغة PDF بحجم A4",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/sales/{id}/void": {
+   "post": {
+    "description": "Access: sales.void",
+    "operationId": "SalesController_void",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إلغاء فاتورة وإعادة بضاعتها ومبلغها",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/returns": {
+   "post": {
+    "description": "Access: sales.return",
+    "operationId": "SalesController_ret",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80
+         },
+         "saleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 300,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "saleItemId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            }
+           },
+           "required": [
+            "saleItemId",
+            "qty"
+           ]
+          }
+         },
+         "reason": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "refundMethod": {
+          "default": "CASH",
+          "type": "string",
+          "enum": [
+           "CASH",
+           "CARD",
+           "ELECTRONIC"
+          ]
+         },
+         "restock": {
+          "default": true,
+          "type": "boolean"
+         },
+         "exchange": {
+          "type": "object",
+          "properties": {
+           "idempotencyKey": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 80
+           },
+           "warehouseId": {
+            "nullable": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "customerId": {
+            "nullable": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "items": {
+            "minItems": 1,
+            "maxItems": 300,
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "variantId": {
+               "type": "string",
+               "minLength": 1,
+               "maxLength": 64
+              },
+              "qty": {
+               "type": "number",
+               "minimum": 0,
+               "exclusiveMinimum": true,
+               "maximum": 1000000000,
+               "multipleOf": 0.001
+              },
+              "unitPrice": {
+               "nullable": true,
+               "type": "number",
+               "minimum": 0,
+               "maximum": 10000000000000
+              },
+              "discount": {
+               "nullable": true,
+               "type": "object",
+               "properties": {
+                "type": {
+                 "type": "string",
+                 "enum": [
+                  "FIXED",
+                  "PERCENT"
+                 ]
+                },
+                "value": {
+                 "type": "number",
+                 "minimum": 0,
+                 "maximum": 10000000000000
+                }
+               },
+               "required": [
+                "type",
+                "value"
+               ]
+              }
+             },
+             "required": [
+              "variantId",
+              "qty"
+             ]
+            }
+           },
+           "discount": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+             "type": {
+              "type": "string",
+              "enum": [
+               "FIXED",
+               "PERCENT"
+              ]
+             },
+             "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000000000000
+             }
+            },
+            "required": [
+             "type",
+             "value"
+            ]
+           },
+           "couponCode": {
+            "nullable": true,
+            "type": "string",
+            "maxLength": 40
+           },
+           "redeemPoints": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+           },
+           "payments": {
+            "default": [],
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "method": {
+               "type": "string",
+               "enum": [
+                "CASH",
+                "CARD",
+                "ELECTRONIC"
+               ]
+              },
+              "amount": {
+               "type": "number",
+               "minimum": 0,
+               "maximum": 10000000000000
+              },
+              "reference": {
+               "default": "",
+               "type": "string",
+               "maxLength": 100
+              }
+             },
+             "required": [
+              "method",
+              "amount"
+             ]
+            }
+           },
+           "onCredit": {
+            "default": false,
+            "type": "boolean"
+           },
+           "note": {
+            "default": "",
+            "type": "string",
+            "maxLength": 500
+           }
+          },
+          "required": [
+           "idempotencyKey",
+           "items"
+          ]
+         }
+        },
+        "required": [
+         "saleId",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "مرتجع، أو استبدال عند إرسال exchange (المرتجع والبيع الجديد في معاملة واحدة)",
+    "tags": [
+     "Sales"
+    ]
+   },
+   "get": {
+    "description": "Access: sales.view | sales.return",
+    "operationId": "SalesController_returns",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "سجل المرتجعات",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/pos/coupon": {
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_coupon",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+         },
+         "base": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "customerId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "code",
+         "base"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "فحص كوبون على سلة الكاشير",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/held": {
+   "get": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_held",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "السلات المعلقة في الفرع",
+    "tags": [
+     "Sales"
+    ]
+   },
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_hold",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "cart": {
+          "type": "object",
+          "additionalProperties": {}
+         },
+         "total": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         }
+        },
+        "required": [
+         "cart",
+         "total"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تعليق سلة لاستعادتها من أي جهاز",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/held/{id}": {
+   "delete": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_resume",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "استعادة سلة معلقة وحذفها من القائمة",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/shift": {
+   "get": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_shift",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الوردية الحالية",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/shift/open": {
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_open",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "openingBalance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         }
+        },
+        "required": [
+         "openingBalance"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "فتح وردية",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/shift/close": {
+   "post": {
+    "description": "Access: pos.use",
+    "operationId": "SalesController_close",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "closingBalance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "closingBalance"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إغلاق الوردية مع الرصيد الفعلي وحساب الفرق",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/shifts": {
+   "get": {
+    "description": "Access: reports.view",
+    "operationId": "SalesController_shifts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "سجل الورديات",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/verify/{token}": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "SalesController_verify",
+    "parameters": [
+     {
+      "name": "token",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "التحقق من صحة فاتورة عبر رمز QR",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/orders": {
+   "get": {
+    "description": "Access: orders.view | orders.manage | orders.deliver",
+    "operationId": "OrdersController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الطلبات الإلكترونية. status, q. موظف التوصيل يرى المسند إليه فقط",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/orders/new-count": {
+   "get": {
+    "description": "Access: orders.view | orders.manage",
+    "operationId": "OrdersController_count",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "عداد الطلبات الجديدة",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/orders/couriers": {
+   "get": {
+    "description": "Access: orders.manage",
+    "operationId": "OrdersController_couriers",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "موظفو التوصيل",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/orders/{id}": {
+   "get": {
+    "description": "Access: orders.view | orders.manage | orders.deliver",
+    "operationId": "OrdersController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "طلب واحد",
+    "tags": [
+     "Orders"
+    ]
+   },
+   "put": {
+    "description": "Access: orders.manage",
+    "operationId": "OrdersController_edit",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+         },
+         "governorate": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60
+         },
+         "city": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "landmark": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "deliveryFee": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "discount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            },
+            "unitPrice": {
+             "nullable": true,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         }
+        },
+        "required": [
+         "customerName",
+         "phone",
+         "deliveryFee",
+         "discount",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل الطلب قبل خروجه للتوصيل، مع إعادة ضبط الحجز",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/orders/{id}/status": {
+   "post": {
+    "description": "Access: orders.manage | orders.deliver",
+    "operationId": "OrdersController_status",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "type": "string",
+          "enum": [
+           "NEW",
+           "PENDING_CONFIRMATION",
+           "CONFIRMED",
+           "PREPARING",
+           "READY",
+           "OUT_FOR_DELIVERY",
+           "DELIVERED",
+           "CANCELLED",
+           "RETURNED"
+          ]
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "status"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تغيير حالة الطلب",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/orders/{id}/assign": {
+   "post": {
+    "description": "Access: orders.manage",
+    "operationId": "OrdersController_assign",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "userId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "userId"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إسناد الطلب إلى موظف توصيل",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/api/suppliers": {
+   "get": {
+    "description": "Access: purchases.manage | products.create | products.edit",
+    "operationId": "PurchasesController_suppliers",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الموردون",
+    "tags": [
+     "Purchases"
+    ]
+   },
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_addSupplier",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "email": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "notes": {
+          "default": "",
+          "type": "string",
+          "maxLength": 1000
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة مورد",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/suppliers/{id}": {
+   "put": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_setSupplier",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "email": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "notes": {
+          "default": "",
+          "type": "string",
+          "maxLength": 1000
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل مورد",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/suppliers/{id}/statement": {
+   "get": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_statement",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "كشف حساب المورد",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/suppliers/{id}/payments": {
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_pay",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+         },
+         "method": {
+          "default": "CASH",
+          "type": "string",
+          "enum": [
+           "CASH",
+           "CARD",
+           "ELECTRONIC"
+          ]
+         },
+         "reference": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "purchaseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "fromDrawer": {
+          "default": false,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "amount"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "دفعة لمورد",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/purchases": {
+   "get": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "فواتير وأوامر الشراء",
+    "tags": [
+     "Purchases"
+    ]
+   },
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "supplierId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "invoiceRef": {
+          "default": "",
+          "type": "string",
+          "maxLength": 80
+         },
+         "discount": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "extraCost": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "status": {
+          "default": "ORDERED",
+          "type": "string",
+          "enum": [
+           "DRAFT",
+           "ORDERED"
+          ]
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            },
+            "unitCost": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "expiresAt": {
+             "nullable": true
+            }
+           },
+           "required": [
+            "variantId",
+            "qty",
+            "unitCost"
+           ]
+          }
+         }
+        },
+        "required": [
+         "supplierId",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إنشاء أمر شراء. الخصم والمصاريف الإضافية توزع على كلفة الأصناف",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/purchases/{id}": {
+   "get": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "أمر شراء واحد",
+    "tags": [
+     "Purchases"
+    ]
+   },
+   "put": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_update",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "supplierId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "warehouseId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "invoiceRef": {
+          "default": "",
+          "type": "string",
+          "maxLength": 80
+         },
+         "discount": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "extraCost": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "status": {
+          "default": "ORDERED",
+          "type": "string",
+          "enum": [
+           "DRAFT",
+           "ORDERED"
+          ]
+         },
+         "items": {
+          "minItems": 1,
+          "maxItems": 500,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            },
+            "unitCost": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 10000000000000
+            },
+            "expiresAt": {
+             "nullable": true
+            }
+           },
+           "required": [
+            "variantId",
+            "qty",
+            "unitCost"
+           ]
+          }
+         }
+        },
+        "required": [
+         "supplierId",
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل أمر شراء لم يُستلم منه شيء",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/purchases/{id}/cancel": {
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_cancel",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إلغاء أمر شراء",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/purchases/{id}/receive": {
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_receive",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "itemId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            },
+            "expiresAt": {
+             "nullable": true
+            },
+            "batchNo": {
+             "default": "",
+             "type": "string",
+             "maxLength": 60
+            }
+           },
+           "required": [
+            "itemId",
+            "qty"
+           ]
+          }
+         }
+        },
+        "required": [
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "استلام بضاعة كلياً أو جزئياً: يزيد المخزون ويحدّث الكلفة بالمتوسط المرجح",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/purchases/{id}/return": {
+   "post": {
+    "description": "Access: purchases.manage",
+    "operationId": "PurchasesController_ret",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "itemId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            }
+           },
+           "required": [
+            "itemId",
+            "qty"
+           ]
+          }
+         }
+        },
+        "required": [
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "مرتجع مشتريات: ينقص المخزون ودين المورد",
+    "tags": [
+     "Purchases"
+    ]
+   }
+  },
+  "/api/customers": {
+   "get": {
+    "description": "Access: customers.manage | pos.use",
+    "operationId": "CrmController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الزبائن. q, due=1",
+    "tags": [
+     "Crm"
+    ]
+   },
+   "post": {
+    "description": "Access: customers.manage | pos.use",
+    "operationId": "CrmController_add",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+         },
+         "email": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+         },
+         "governorate": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60
+         },
+         "city": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "notes": {
+          "default": "",
+          "type": "string",
+          "maxLength": 2000
+         },
+         "isWholesale": {
+          "default": false,
+          "type": "boolean"
+         },
+         "creditLimit": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         }
+        },
+        "required": [
+         "name",
+         "phone"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة زبون",
+    "tags": [
+     "Crm"
+    ]
+   }
+  },
+  "/api/customers/{id}": {
+   "put": {
+    "description": "Access: customers.manage",
+    "operationId": "CrmController_set",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+         },
+         "email": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+         },
+         "governorate": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60
+         },
+         "city": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "notes": {
+          "default": "",
+          "type": "string",
+          "maxLength": 2000
+         },
+         "isWholesale": {
+          "default": false,
+          "type": "boolean"
+         },
+         "creditLimit": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         }
+        },
+        "required": [
+         "name",
+         "phone"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل زبون",
+    "tags": [
+     "Crm"
+    ]
+   },
+   "get": {
+    "description": "Access: customers.manage",
+    "operationId": "CrmController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "ملف الزبون: مشترياته وطلباته ودفعاته ونقاطه",
+    "tags": [
+     "Crm"
+    ]
+   }
+  },
+  "/api/customers/{id}/payments": {
+   "post": {
+    "description": "Access: customers.manage",
+    "operationId": "CrmController_pay",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+         },
+         "method": {
+          "default": "CASH",
+          "type": "string",
+          "enum": [
+           "CASH",
+           "CARD",
+           "ELECTRONIC"
+          ]
+         },
+         "reference": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         }
+        },
+        "required": [
+         "amount"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "قبض دين من زبون، يوزع على أقدم الفواتير",
+    "tags": [
+     "Crm"
+    ]
+   }
+  },
+  "/api/coupons": {
+   "get": {
+    "description": "Access: coupons.manage",
+    "operationId": "CrmController_coupons",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الكوبونات",
+    "tags": [
+     "Crm"
+    ]
+   },
+   "post": {
+    "description": "Access: coupons.manage",
+    "operationId": "CrmController_addCoupon",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "pattern": "^[\\p{L}\\p{N}_-]{3,30}$"
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "FIXED",
+           "PERCENT"
+          ]
+         },
+         "value": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+         },
+         "minTotal": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "maxDiscount": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "customerId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "usageLimit": {
+          "nullable": true,
+          "type": "integer",
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "maximum": 9007199254740991
+         },
+         "startsAt": {
+          "nullable": true
+         },
+         "endsAt": {
+          "nullable": true
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "code",
+         "type",
+         "value"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة كوبون",
+    "tags": [
+     "Crm"
+    ]
+   }
+  },
+  "/api/coupons/{id}": {
+   "put": {
+    "description": "Access: coupons.manage",
+    "operationId": "CrmController_setCoupon",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "pattern": "^[\\p{L}\\p{N}_-]{3,30}$"
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "FIXED",
+           "PERCENT"
+          ]
+         },
+         "value": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+         },
+         "minTotal": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "maxDiscount": {
+          "nullable": true,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "customerId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "usageLimit": {
+          "nullable": true,
+          "type": "integer",
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "maximum": 9007199254740991
+         },
+         "startsAt": {
+          "nullable": true
+         },
+         "endsAt": {
+          "nullable": true
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "code",
+         "type",
+         "value"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل كوبون",
+    "tags": [
+     "Crm"
+    ]
+   },
+   "delete": {
+    "description": "Access: coupons.manage",
+    "operationId": "CrmController_delCoupon",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف كوبون لم يُستخدم، أو إيقافه",
+    "tags": [
+     "Crm"
+    ]
+   }
+  },
+  "/api/reports": {
+   "get": {
+    "description": "Access: reports.view",
+    "operationId": "ReportsController_report",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "التقرير المالي مع المقارنة بالفترة السابقة. from, to (YYYY-MM-DD), branch, cashier, category",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/dashboard": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "ReportsController_dashboard",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "لوحة اليوم",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/reports/export": {
+   "get": {
+    "description": "Access: reports.export",
+    "operationId": "ReportsController_export",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تصدير التقرير. format=xlsx|pdf مع نفس فلاتر /reports",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/expenses": {
+   "get": {
+    "description": "Access: expenses.manage",
+    "operationId": "ReportsController_expenses",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "المصروفات",
+    "tags": [
+     "Reports"
+    ]
+   },
+   "post": {
+    "description": "Access: expenses.manage",
+    "operationId": "ReportsController_addExpense",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+         },
+         "amount": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true
+         },
+         "method": {
+          "default": "CASH",
+          "type": "string",
+          "enum": [
+           "CASH",
+           "CARD",
+           "ELECTRONIC"
+          ]
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "branchId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "fromDrawer": {
+          "default": false,
+          "type": "boolean"
+         },
+         "spentAt": {
+          "nullable": true
+         }
+        },
+        "required": [
+         "category",
+         "amount"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تسجيل مصروف",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/expenses/{id}": {
+   "delete": {
+    "description": "Access: expenses.manage",
+    "operationId": "ReportsController_delExpense",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف مصروف",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/users": {
+   "get": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_users",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "المستخدمون",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "post": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_addUser",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "login": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9@._+-]+$"
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "roleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "branchId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         },
+         "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+         },
+         "overrides": {
+          "default": [],
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "permissionKey": {
+             "type": "string",
+             "enum": [
+              "pos.use",
+              "pos.discount",
+              "pos.discount_unlimited",
+              "pos.price_override",
+              "pos.credit",
+              "sales.view",
+              "sales.void",
+              "sales.return",
+              "products.view",
+              "products.create",
+              "products.edit",
+              "products.price",
+              "products.cost",
+              "products.delete",
+              "inventory.view",
+              "inventory.manage",
+              "purchases.manage",
+              "orders.view",
+              "orders.manage",
+              "orders.deliver",
+              "customers.manage",
+              "coupons.manage",
+              "expenses.manage",
+              "reports.view",
+              "reports.profit",
+              "reports.export",
+              "users.manage",
+              "settings.manage",
+              "audit.view"
+             ]
+            },
+            "allow": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "permissionKey",
+            "allow"
+           ]
+          }
+         }
+        },
+        "required": [
+         "name",
+         "login",
+         "roleId"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة مستخدم",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/users/{id}": {
+   "put": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_setUser",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "login": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9@._+-]+$"
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "roleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "branchId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         },
+         "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+         },
+         "overrides": {
+          "default": [],
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "permissionKey": {
+             "type": "string",
+             "enum": [
+              "pos.use",
+              "pos.discount",
+              "pos.discount_unlimited",
+              "pos.price_override",
+              "pos.credit",
+              "sales.view",
+              "sales.void",
+              "sales.return",
+              "products.view",
+              "products.create",
+              "products.edit",
+              "products.price",
+              "products.cost",
+              "products.delete",
+              "inventory.view",
+              "inventory.manage",
+              "purchases.manage",
+              "orders.view",
+              "orders.manage",
+              "orders.deliver",
+              "customers.manage",
+              "coupons.manage",
+              "expenses.manage",
+              "reports.view",
+              "reports.profit",
+              "reports.export",
+              "users.manage",
+              "settings.manage",
+              "audit.view"
+             ]
+            },
+            "allow": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "permissionKey",
+            "allow"
+           ]
+          }
+         }
+        },
+        "required": [
+         "name",
+         "login",
+         "roleId"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل مستخدم وصلاحياته",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/roles": {
+   "get": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_roles",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الأدوار وقائمة الصلاحيات",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "post": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_addRole",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "permissions": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "pos.use",
+            "pos.discount",
+            "pos.discount_unlimited",
+            "pos.price_override",
+            "pos.credit",
+            "sales.view",
+            "sales.void",
+            "sales.return",
+            "products.view",
+            "products.create",
+            "products.edit",
+            "products.price",
+            "products.cost",
+            "products.delete",
+            "inventory.view",
+            "inventory.manage",
+            "purchases.manage",
+            "orders.view",
+            "orders.manage",
+            "orders.deliver",
+            "customers.manage",
+            "coupons.manage",
+            "expenses.manage",
+            "reports.view",
+            "reports.profit",
+            "reports.export",
+            "users.manage",
+            "settings.manage",
+            "audit.view"
+           ]
+          }
+         }
+        },
+        "required": [
+         "nameAr",
+         "permissions"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة دور مخصص",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/roles/{id}": {
+   "put": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_setRole",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "permissions": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "pos.use",
+            "pos.discount",
+            "pos.discount_unlimited",
+            "pos.price_override",
+            "pos.credit",
+            "sales.view",
+            "sales.void",
+            "sales.return",
+            "products.view",
+            "products.create",
+            "products.edit",
+            "products.price",
+            "products.cost",
+            "products.delete",
+            "inventory.view",
+            "inventory.manage",
+            "purchases.manage",
+            "orders.view",
+            "orders.manage",
+            "orders.deliver",
+            "customers.manage",
+            "coupons.manage",
+            "expenses.manage",
+            "reports.view",
+            "reports.profit",
+            "reports.export",
+            "users.manage",
+            "settings.manage",
+            "audit.view"
+           ]
+          }
+         }
+        },
+        "required": [
+         "nameAr",
+         "permissions"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل صلاحيات دور",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "delete": {
+    "description": "Access: users.manage",
+    "operationId": "AdminController_delRole",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف دور مخصص",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/branches": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AdminController_branches",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الفروع والمخازن",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "post": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_addBranch",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة فرع مع مخزنه",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/branches/{id}": {
+   "put": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_setBranch",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل فرع",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/warehouses": {
+   "post": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_addWarehouse",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "branchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "branchId",
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة مخزن",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/warehouses/{id}": {
+   "put": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_setWarehouse",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         },
+         "isDefault": {
+          "type": "boolean"
+         },
+         "sellsOnline": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "تعديل مخزن أو جعله مصدر المتجر الإلكتروني أو الافتراضي للفرع",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AdminController_settings",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "إعدادات المتجر",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "put": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_saveSettings",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "nameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])$"
+         },
+         "customDomain": {
+          "anyOf": [
+           {
+            "nullable": true,
+            "type": "string",
+            "pattern": "^([a-z0-9-]+\\.)+[a-z]{2,}$"
+           },
+           {
+            "type": "string",
+            "enum": [
+             ""
+            ]
+           }
+          ]
+         },
+         "logoId": {
+          "nullable": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "primaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "tagColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "currency": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 5
+         },
+         "currencyLabelAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+         },
+         "currencyLabelEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+         },
+         "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+         },
+         "cashRounding": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "locale": {
+          "type": "string",
+          "enum": [
+           "ar",
+           "en"
+          ]
+         },
+         "timezone": {
+          "type": "string",
+          "maxLength": 60
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "whatsapp": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "email": {
+          "default": "",
+          "type": "string",
+          "maxLength": 120
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "social": {
+          "type": "object",
+          "properties": {
+           "facebook": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "instagram": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "tiktok": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           },
+           "telegram": {
+            "default": "",
+            "type": "string",
+            "maxLength": 300
+           }
+          }
+         },
+         "tagline": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "about": {
+          "default": "",
+          "type": "string",
+          "maxLength": 3000
+         },
+         "returnPolicy": {
+          "default": "",
+          "type": "string",
+          "maxLength": 1000
+         },
+         "receiptWidth": {
+          "type": "string",
+          "enum": [
+           "58",
+           "80"
+          ]
+         },
+         "receiptShowQr": {
+          "type": "boolean"
+         },
+         "receiptShowLogo": {
+          "type": "boolean"
+         },
+         "printMode": {
+          "type": "string",
+          "enum": [
+           "browser",
+           "qz"
+          ]
+         },
+         "printerName": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "labelPrinterName": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "autoPrint": {
+          "type": "boolean"
+         },
+         "storefrontEnabled": {
+          "type": "boolean"
+         },
+         "showStockQty": {
+          "type": "boolean"
+         },
+         "hideOutOfStock": {
+          "type": "boolean"
+         },
+         "reservationMinutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 43200
+         },
+         "minOrder": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "pickupEnabled": {
+          "type": "boolean"
+         },
+         "offlineEnabled": {
+          "type": "boolean"
+         },
+         "offlineMaxPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "maxDiscountPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "loyaltyEnabled": {
+          "type": "boolean"
+         },
+         "loyaltySpendPerPoint": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "maximum": 1000000000
+         },
+         "loyaltyPointValue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         }
+        },
+        "required": [
+         "name",
+         "slug",
+         "primaryColor",
+         "tagColor",
+         "currency",
+         "currencyLabelAr",
+         "currencyLabelEn",
+         "decimals",
+         "cashRounding",
+         "locale",
+         "timezone",
+         "social",
+         "receiptWidth",
+         "receiptShowQr",
+         "receiptShowLogo",
+         "printMode",
+         "autoPrint",
+         "storefrontEnabled",
+         "showStockQty",
+         "hideOutOfStock",
+         "reservationMinutes",
+         "minOrder",
+         "pickupEnabled",
+         "offlineEnabled",
+         "offlineMaxPercent",
+         "maxDiscountPercent",
+         "loyaltyEnabled",
+         "loyaltySpendPerPoint",
+         "loyaltyPointValue"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حفظ إعدادات المتجر والهوية والطباعة",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/zones": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AdminController_zones",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "أجور التوصيل حسب المحافظة والمنطقة",
+    "tags": [
+     "Admin"
+    ]
+   },
+   "post": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_saveZone",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "governorate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "area": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "fee": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000000000
+         },
+         "isActive": {
+          "default": true,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "governorate",
+         "fee"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إضافة أو تعديل أجرة توصيل",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/zones/{id}": {
+   "delete": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_delZone",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف منطقة توصيل",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/demo": {
+   "delete": {
+    "description": "Access: settings.manage",
+    "operationId": "AdminController_clearDemo",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف المنتجات التجريبية. ما له فواتير يُؤرشف",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/qz/certificate": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AdminController_qzCert",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "شهادة QZ Tray إن وُجدت",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/qz/sign": {
+   "post": {
+    "description": "Access: pos.use | products.view | settings.manage",
+    "operationId": "AdminController_qzSign",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "request": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+         }
+        },
+        "required": [
+         "request"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "توقيع طلب طباعة لـ QZ Tray",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/notifications": {
+   "get": {
+    "description": "Access: auth",
+    "operationId": "AdminController_notifications",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "الإشعارات حسب صلاحيات المستخدم",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/notifications/read": {
+   "post": {
+    "description": "Access: auth",
+    "operationId": "AdminController_read",
+    "parameters": [],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تعليم الإشعارات كمقروءة",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/audit": {
+   "get": {
+    "description": "Access: audit.view",
+    "operationId": "AdminController_audit",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "سجل العمليات الحساسة. action, user",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/messages": {
+   "get": {
+    "description": "Access: orders.view",
+    "operationId": "AdminController_messages",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "رسائل صفحة التواصل",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/platform/orgs": {
+   "get": {
+    "description": "Access: super",
+    "operationId": "PlatformController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "كل المتاجر على المنصة",
+    "tags": [
+     "Platform"
+    ]
+   },
+   "post": {
+    "description": "Access: super",
+    "operationId": "PlatformController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "storeNameEn": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])$"
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         },
+         "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+         },
+         "login": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9@._+-]+$"
+         },
+         "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+         },
+         "demo": {
+          "default": false,
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "storeName",
+         "slug",
+         "ownerName",
+         "login",
+         "password"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إنشاء متجر جديد بمالكه",
+    "tags": [
+     "Platform"
+    ]
+   }
+  },
+  "/api/platform/orgs/{id}": {
+   "put": {
+    "description": "Access: super",
+    "operationId": "PlatformController_update",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "status": {
+          "type": "string",
+          "enum": [
+           "ACTIVE",
+           "SUSPENDED"
+          ]
+         },
+         "plan": {
+          "type": "string",
+          "maxLength": 50
+         },
+         "planExpiresAt": {
+          "nullable": true
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "إيقاف أو تفعيل متجر أو تغيير باقته",
+    "tags": [
+     "Platform"
+    ]
+   },
+   "delete": {
+    "description": "Access: super",
+    "operationId": "PlatformController_remove",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "confirm": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "confirm"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "حذف متجر وكل بياناته نهائياً. confirm = رابط المتجر",
+    "tags": [
+     "Platform"
+    ]
+   }
+  },
+  "/api/shop/resolve": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_resolve",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "المتجر المرتبط بنطاق خاص، أو المتجر الافتراضي",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_info",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "هوية المتجر وأقسامه ومناطق التوصيل",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/home": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_home",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "أقسام الصفحة الرئيسية: مختارات وجديد وأكثر مبيعاً وعروض",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/products": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_products",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "قائمة المنتجات. q, category, brand, min, max, offers=1, instock=1, sort=new|best|price|-price, page",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/products/{product}": {
+   "get": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_product",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "product",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "منتج واحد مع منتجات مشابهة",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/quote": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_quote",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "items": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         },
+         "governorate": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60
+         },
+         "city": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "fulfillment": {
+          "default": "DELIVERY",
+          "type": "string",
+          "enum": [
+           "DELIVERY",
+           "PICKUP"
+          ]
+         },
+         "coupon": {
+          "nullable": true,
+          "type": "string",
+          "maxLength": 40
+         },
+         "phone": {
+          "default": "",
+          "type": "string",
+          "maxLength": 30
+         }
+        },
+        "required": [
+         "items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تسعير السلة والتوصيل والكوبون من الخادم",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/orders": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_order",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "items": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "variantId": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "qty": {
+             "type": "number",
+             "minimum": 0,
+             "exclusiveMinimum": true,
+             "maximum": 1000000000,
+             "multipleOf": 0.001
+            }
+           },
+           "required": [
+            "variantId",
+            "qty"
+           ]
+          }
+         },
+         "governorate": {
+          "default": "",
+          "type": "string",
+          "maxLength": 60
+         },
+         "city": {
+          "default": "",
+          "type": "string",
+          "maxLength": 100
+         },
+         "fulfillment": {
+          "default": "DELIVERY",
+          "type": "string",
+          "enum": [
+           "DELIVERY",
+           "PICKUP"
+          ]
+         },
+         "coupon": {
+          "nullable": true,
+          "type": "string",
+          "maxLength": 40
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+         },
+         "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80
+         },
+         "customerName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+         },
+         "address": {
+          "default": "",
+          "type": "string",
+          "maxLength": 300
+         },
+         "landmark": {
+          "default": "",
+          "type": "string",
+          "maxLength": 200
+         },
+         "note": {
+          "default": "",
+          "type": "string",
+          "maxLength": 500
+         },
+         "paymentMethod": {
+          "default": "COD",
+          "type": "string",
+          "enum": [
+           "COD"
+          ]
+         }
+        },
+        "required": [
+         "items",
+         "phone",
+         "idempotencyKey",
+         "customerName"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "إرسال طلب: يحجز الكمية ويصل فوراً إلى الكاشير",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/track": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_track",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "number": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+         }
+        },
+        "required": [
+         "number",
+         "phone"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "تتبع الطلب برقمه مع رقم هاتف صاحبه",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
+  "/api/shop/{slug}/contact": {
+   "post": {
+    "description": "Access: public",
+    "operationId": "StorefrontController_contact",
+    "parameters": [
+     {
+      "name": "slug",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+         },
+         "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+         },
+         "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000
+         }
+        },
+        "required": [
+         "name",
+         "phone",
+         "message"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "summary": "رسالة من صفحة التواصل",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  }
+ },
+ "info": {
+  "title": "Rufuf API",
+  "description": "Cookie session (rf_sid). Every write needs the header `x-rufuf: 1`. Money values are JSON numbers; they are stored and computed as decimals.",
+  "version": "1.0",
+  "contact": {}
+ },
+ "tags": [],
+ "servers": [],
+ "components": {
+  "securitySchemes": {
+   "cookie": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "rf_sid"
+   }
+  },
+  "schemas": {}
+ }
+}
