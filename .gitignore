@@ -2,7 +2,14 @@ node_modules
 dist
 .next
 .env
+.env.*
+!.env.example
+*.log
+coverage
 *.tsbuildinfo
-test-results
-playwright-report
-backups/*.dump
+next-env.d.ts
+storage
+backups/*.enc
+deploy/.env
+deploy/.admin-created
+deploy/rclone/

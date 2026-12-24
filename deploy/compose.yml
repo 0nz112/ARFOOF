@@ -1,0 +1,52 @@
+# The whole platform on one Linux server. deploy/install.sh writes .env and starts this.
+name: sanad
+x-app: &app { restart: unless-stopped, logging: { driver: json-file, options: { max-size: 20m, max-file: "5" } } }
+x-web: &web { API_INTERNAL_URL: "http://api:4000", PLATFORM_BASE_DOMAIN: "${DOMAIN}", CLIENT_IP_HEADER: "" }
+services:
+  postgres:
+    <<: *app
+    image: postgres:16-bookworm
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: platform }
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d platform"], interval: 5s, timeout: 3s, retries: 30 }
+  redis: { <<: *app, image: "redis:7-bookworm", healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 30 } }
+  migrate:
+    build: { context: .., dockerfile: infrastructure/docker/migrate.Dockerfile }
+    environment: { DATABASE_ADMIN_URL: "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/platform", DATABASE_URL: "postgres://app_tenant:${TENANT_DB_PASSWORD}@postgres:5432/platform", DATABASE_PLATFORM_URL: "postgres://app_platform:${PLATFORM_DB_PASSWORD}@postgres:5432/platform" }
+    depends_on: { postgres: { condition: service_healthy } }
+  api:
+    <<: *app
+    build: { context: .., dockerfile: infrastructure/docker/api.Dockerfile }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: "postgres://app_tenant:${TENANT_DB_PASSWORD}@postgres:5432/platform"
+      DATABASE_PLATFORM_URL: "postgres://app_platform:${PLATFORM_DB_PASSWORD}@postgres:5432/platform"
+      REDIS_URL: redis://redis:6379
+      APP_SECRET: "${APP_SECRET}"
+      MFA_ENCRYPTION_KEY: "${MFA_ENCRYPTION_KEY}"
+      ADMIN_ORIGINS: "https://admin.${DOMAIN}"
+      DASHBOARD_ORIGINS: "https://app.${DOMAIN},https://pos.${DOMAIN}"
+      PLATFORM_BASE_DOMAIN: "${DOMAIN}"
+      POS_URL: "https://pos.${DOMAIN}"
+      TRUST_PROXY_HOPS: "1"
+      PLATFORM_NAME: Sanad
+    volumes: [photos:/data]
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_healthy } }
+  admin: { <<: *app, build: { context: .., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: admin } }, environment: { <<: *web }, depends_on: { api: { condition: service_healthy } } }
+  dashboard: { <<: *app, build: { context: .., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: dashboard } }, environment: { <<: *web }, depends_on: { api: { condition: service_healthy } } }
+  pos: { <<: *app, build: { context: .., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: pos } }, environment: { <<: *web }, depends_on: { api: { condition: service_healthy } } }
+  storefront: { <<: *app, build: { context: .., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: storefront } }, environment: { <<: *web }, depends_on: { api: { condition: service_healthy } } }
+  caddy:
+    <<: *app
+    image: caddy:2
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { DOMAIN: "${DOMAIN}", ACME_EMAIL: "${ACME_EMAIL}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [admin, dashboard, pos, storefront]
+  backup:
+    <<: *app
+    build: { context: .., dockerfile: infrastructure/docker/backup.Dockerfile }
+    environment: { BACKUP_DATABASE_URL: "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/platform", BACKUP_PASSPHRASE: "${BACKUP_PASSPHRASE}", BACKUP_DIR: /backups, STORAGE_DIR: /photos, BACKUP_REMOTE: "${BACKUP_REMOTE:-}" }
+    volumes: ["../backups:/backups", "photos:/photos:ro", "./rclone:/root/.config/rclone:ro"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+volumes: { postgres: {}, photos: {}, caddy: {} }

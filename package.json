@@ -1,40 +1,56 @@
 {
-  "name": "rufuf",
-  "version": "1.0.0",
+  "name": "platform",
   "private": true,
-  "description": "Unified retail POS, ERP and e-commerce platform",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
-    "build": "npm run build -w @rufuf/shared && npm run generate && npm run build -w @rufuf/api && npm run build -w @rufuf/web",
-    "generate": "npm run generate -w @rufuf/api",
-    "dev": "npm run build -w @rufuf/shared && npm run dev -w @rufuf/api",
-    "start": "node apps/api/dist/main.js",
-    "migrate": "node apps/api/scripts/migrate.mjs",
-    "seed": "node apps/api/dist/seed-cli.js",
-    "test": "npm run test:unit && npm run test:int",
-    "test:unit": "npm test -w @rufuf/shared",
-    "test:int": "npm test -w @rufuf/api",
-    "test:e2e": "playwright test",
-    "typecheck": "tsc -p packages/shared --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
-    "backup": "bash scripts/backup.sh",
-    "restore": "bash scripts/restore.sh",
-    "docs:api": "NODE_ENV=test node apps/api/dist/openapi.js > docs/openapi.json"
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm -r typecheck && tsc -p tests",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm test:unit && pnpm test:integration",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "db:bootstrap": "pnpm --filter @platform/database bootstrap",
+    "db:migrate": "pnpm --filter @platform/database migrate",
+    "db:types": "pnpm --filter @platform/database types",
+    "db:erd": "pnpm --filter @platform/database erd",
+    "docs:matrix": "tsx packages/permissions/scripts/matrix.ts",
+    "docs:api": "pnpm --filter @platform/api openapi",
+    "admin:create": "pnpm --filter @platform/api admin:create",
+    "seed:dev": "pnpm --filter @platform/api seed:dev",
+    "test:e2e": "vitest run --project e2e"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
     "@types/node": "^22.0.0",
-    "@zxing/library": "^0.23.0",
-    "sharp": "^0.35.0",
-    "typescript": "5.9.3"
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "@platform/database": "workspace:*",
+    "@platform/permissions": "workspace:*",
+    "@platform/auth": "workspace:*",
+    "@platform/localization": "workspace:*",
+    "@platform/validation": "workspace:*",
+    "pg": "^8.23.1",
+    "@types/pg": "^8.15.0",
+    "@platform/api": "workspace:*",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-fastify": "^12.7.6",
+    "ioredis": "^6.2.0",
+    "playwright-core": "^1.66.1",
+    "axe-core": "^4.10.0",
+    "@platform/themes": "workspace:*",
+    "@platform/commerce": "workspace:*",
+    "sharp": "^0.35.5"
   },
-  "overrides": {
-    "effect": "^3.22.1",
-    "mysql2": "^3.24.7"
+  "pnpm": {
+    "overrides": {
+      "sharp": "^0.35.5"
+    }
   }
 }

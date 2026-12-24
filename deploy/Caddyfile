@@ -1,0 +1,33 @@
+{
+	email {$ACME_EMAIL}
+	# Certificates are requested the first time an address is visited, and only if the platform says it owns it.
+	on_demand_tls {
+		ask http://api:4000/health/tls
+	}
+}
+(common) {
+	encode zstd gzip
+	request_body {
+		max_size 9MB
+	}
+}
+admin.{$DOMAIN} {
+	import common
+	reverse_proxy admin:3000
+}
+app.{$DOMAIN} {
+	import common
+	reverse_proxy dashboard:3000
+}
+pos.{$DOMAIN} {
+	import common
+	reverse_proxy pos:3000
+}
+# Every shop: <code>.<domain>, and shops' own domains once they are verified.
+https:// {
+	tls {
+		on_demand
+	}
+	import common
+	reverse_proxy storefront:3000
+}

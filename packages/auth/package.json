@@ -1,0 +1,4 @@
+{ "name": "@platform/auth", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "@node-rs/argon2": "^2.2.2" } }

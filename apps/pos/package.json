@@ -1,0 +1,31 @@
+{
+  "name": "@platform/pos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build && cp -r .next/static .next/standalone/apps/pos/.next/static && cp -r public .next/standalone/apps/pos/public",
+    "start": "node .next/standalone/apps/pos/server.js",
+    "typecheck": "next typegen && tsc -p ."
+  },
+  "dependencies": {
+    "@platform/localization": "workspace:*",
+    "@platform/permissions": "workspace:*",
+    "@platform/ui": "workspace:*",
+    "@platform/validation": "workspace:*",
+    "@tanstack/react-query": "^5.108.9",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@platform/commerce": "workspace:*",
+    "idb-keyval": "^6.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

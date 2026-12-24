@@ -1,16 +1,59 @@
-# تشغيل كامل على حاسوبك: docker compose up --build ثم افتح http://localhost:3000
+# Local development. `docker compose up -d` starts only PostgreSQL and Redis; add `--profile apps` for everything.
 services:
-  db:
-    image: postgres:17
-    environment: { POSTGRES_USER: rufuf, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}", POSTGRES_DB: rufuf }
-    volumes: ["pgdata:/var/lib/postgresql/data"]
-    healthcheck: { test: ["CMD-SHELL", "pg_isready -U rufuf"], interval: 5s, retries: 20 }
-  app:
-    build: .
-    depends_on: { db: { condition: service_healthy } }
+  postgres:
+    image: postgres:16-bookworm
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: platform }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d platform"], interval: 5s, timeout: 3s, retries: 20 }
+  redis:
+    image: redis:7-bookworm
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+  migrate:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/migrate.Dockerfile }
+    env_file: .env
     environment:
-      DATABASE_URL: postgresql://rufuf:${POSTGRES_PASSWORD}@db:5432/rufuf
-      PUBLIC_URL: http://localhost:3000
-      FORCE_HTTPS: "false"
-    ports: ["3000:3000"]
-volumes: { pgdata: {} }
+      DATABASE_ADMIN_URL: postgres://postgres:postgres@postgres:5432/platform
+      DATABASE_URL: postgres://app_tenant:change-me-tenant@postgres:5432/platform
+      DATABASE_PLATFORM_URL: postgres://app_platform:change-me-platform@postgres:5432/platform
+    depends_on: { postgres: { condition: service_healthy } }
+  api:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/api.Dockerfile }
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      DATABASE_ADMIN_URL: ""
+      DATABASE_URL: postgres://app_tenant:change-me-tenant@postgres:5432/platform
+      DATABASE_PLATFORM_URL: postgres://app_platform:change-me-platform@postgres:5432/platform
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIR: /data
+    volumes: ["photos:/data"]
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_healthy } }
+  admin:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: admin } }
+    environment: { API_INTERNAL_URL: "http://api:4000" }
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: { api: { condition: service_healthy } }
+  dashboard:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: dashboard } }
+    environment: { API_INTERNAL_URL: "http://api:4000" }
+    ports: ["127.0.0.1:3002:3000"]
+    depends_on: { api: { condition: service_healthy } }
+  pos:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: pos } }
+    environment: { API_INTERNAL_URL: "http://api:4000" }
+    ports: ["127.0.0.1:3003:3000"]
+    depends_on: { api: { condition: service_healthy } }
+  storefront:
+    profiles: [apps]
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: storefront } }
+    environment: { API_INTERNAL_URL: "http://api:4000" }
+    ports: ["127.0.0.1:3004:3000"]
+    depends_on: { api: { condition: service_healthy } }
+volumes: { postgres: {}, photos: {} }

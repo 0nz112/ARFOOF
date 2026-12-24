@@ -1,12 +1,7 @@
-node_modules
 **/node_modules
 **/dist
 **/.next
+**/.env
+**/.env.*
 .git
-.env
-test-results
-playwright-report
-e2e
 backups
-*.md
-docs

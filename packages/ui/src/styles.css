@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource/noto-sans-arabic/400.css";
+@import "@fontsource/noto-sans-arabic/500.css";
+@import "@fontsource/noto-sans-arabic/600.css";
+@import "@fontsource/noto-sans-arabic/700.css";
+@import "@fontsource/noto-naskh-arabic/400.css";
+@import "@fontsource/noto-naskh-arabic/500.css";
+@import "@fontsource/noto-naskh-arabic/600.css";
+@import "@fontsource/noto-naskh-arabic/700.css";
+@source ".";
+
+/*
+ * Five looks share every screen. A look is only the values below: colour, shape, type and background.
+ *   --page   what lies behind everything      --pick  the chosen tab, chip or menu item
+ *   --cta    the one thing to do next         --solid for surfaces that must not show what is behind them
+ * Pulse is the default and the only look with a light and a dark version; Orbit and Neon are always dark.
+ */
+:root {
+  color-scheme: light;
+  --page: #f6f3ed; --ground: #f6f3ed; --surface: #ffffff; --solid: #ffffff; --sunk: #f0ece4; --line: #e4dfd6; --line-strong: #8b857a; --ink: #161616; --muted: #625d55;
+  --brand: #ff4f0d; --brand-hover: #ff6b33; --brand-soft: #ffe7dc; --on-brand: #161616; --cta: #ff4f0d; --link: #b03200; --unit: #161616;
+  --pick: #161616; --on-pick: #ffffff; --pick-line: #161616; --glow: none; --accent-ink: #161616;
+  --warn: #7a5400; --warn-fill: #ff4f0d; --warn-soft: #fdf0cd; --good: #17694a; --good-soft: #dff2e9; --bad: #ad1d1d; --bad-soft: #fde6e4;
+  --r-control: 14px; --r-panel: 18px; --r-chip: 999px; --r-cta: 14px; --face: "Noto Sans Arabic"; --shade: rgb(20 18 14 / 0.55);
+}
+:root[data-look="pulse"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101010; --ground: #101010; --surface: #1a1a1a; --solid: #1a1a1a; --sunk: #262626; --line: #333333; --line-strong: #7a7a76; --ink: #f5f5f3; --muted: #aaaaa5;
+  --brand-soft: #40200f; --link: #ff8f63; --unit: #f5f5f3; --pick: #f5f5f3; --on-pick: #161616; --pick-line: #f5f5f3; --accent-ink: #f5f5f3;
+  --warn: #f2c14e; --warn-soft: #3a2f10; --good: #74d3a8; --good-soft: #153a2d; --bad: #ff9d8f; --bad-soft: #4a1f1c; --shade: rgb(0 0 0 / 0.65);
+}
+:root[data-look="olive"] {
+  --page: #f8f2e4; --ground: #f8f2e4; --surface: #fffaf0; --solid: #fffaf0; --sunk: #f0e9d6; --line: #e2d9c1; --line-strong: #847f68; --ink: #1f3a2d; --muted: #59654f;
+  --brand: #234d38; --brand-hover: #2f6249; --brand-soft: #e2ead9; --on-brand: #fffaf0; --cta: #234d38; --link: #235a3e; --unit: #234d38;
+  --pick: #234d38; --on-pick: #fffaf0; --pick-line: #234d38; --accent-ink: #1f3a2d; --warn-fill: #b5651d;
+  --r-control: 5px; --r-panel: 10px; --r-cta: 999px; --face: "Noto Naskh Arabic"; --shade: rgb(24 40 30 / 0.55);
+}
+:root[data-look="orbit"] {
+  color-scheme: dark;
+  --page: #1e2128; --ground: #1e2128; --surface: #16181e; --solid: #1b1e25; --sunk: #2b2f39; --line: #363b47; --line-strong: #7f8694; --ink: #f5f6f3; --muted: #b0b5bf;
+  --brand: #c6fb50; --brand-hover: #d6ff77; --brand-soft: #323d1c; --on-brand: #14161b; --cta: #c6fb50; --link: #cdfa6e; --unit: #c6fb50;
+  --pick: #c6fb50; --on-pick: #14161b; --pick-line: #c6fb50; --accent-ink: #f5f6f3;
+  --warn: #f6cd62; --warn-fill: #f6cd62; --warn-soft: #3d3313; --good: #7fdcb0; --good-soft: #173c2f; --bad: #ffa397; --bad-soft: #4c2220;
+  --r-control: 10px; --r-panel: 14px; --r-chip: 10px; --r-cta: 10px; --shade: rgb(5 6 9 / 0.7);
+}
+:root[data-look="neon"] {
+  color-scheme: dark;
+  --page: radial-gradient(60rem 40rem at 0% 30%, #2c0f52 0%, transparent 65%), radial-gradient(50rem 36rem at 100% 85%, #0b3540 0%, transparent 65%), #0a0719;
+  --ground: #0d0a22; --surface: rgb(27 20 60 / 0.72); --solid: #171136; --sunk: #2a2154; --line: #3d3470; --line-strong: #8a7fc6; --ink: #f2f3ff; --muted: #b4b2d8;
+  --brand: #3fe9d2; --brand-hover: #74f4e3; --brand-soft: #0f3944; --on-brand: #06131b; --cta: linear-gradient(90deg, #35e3ff, #55ffc0); --link: #6af2e0; --unit: #3fe9d2;
+  --pick: #0c3a44; --on-pick: #74f6e6; --pick-line: #3fe9d2; --glow: 0 0 14px rgb(63 233 210 / 0.35); --accent-ink: #6af2e0;
+  --warn: #ffd166; --warn-fill: #ffd166; --warn-soft: #423314; --good: #6ff0b8; --good-soft: #0f3d33; --bad: #ff9fb0; --bad-soft: #4d1a34;
+  --r-control: 10px; --r-panel: 14px; --r-chip: 10px; --r-cta: 10px; --shade: rgb(5 3 16 / 0.72);
+}
+:root[data-look="glass"] {
+  --page: radial-gradient(46rem 34rem at 88% 0%, #fbd3ea 0%, transparent 62%), radial-gradient(44rem 34rem at 8% 78%, #c9c5fc 0%, transparent 62%), radial-gradient(40rem 30rem at 95% 92%, #a5e6f4 0%, transparent 62%), linear-gradient(120deg, #bfe5fb, #e2defc 50%, #cfe9fb);
+  --ground: #e6e8fb; --surface: rgb(255 255 255 / 0.62); --solid: #f7f7ff; --sunk: rgb(255 255 255 / 0.66); --line: rgb(118 128 184 / 0.32); --line-strong: #6a73a6; --ink: #15204a; --muted: #39436b;
+  --brand: #4144b9; --brand-hover: #3639a3; --brand-soft: rgb(255 255 255 / 0.75); --on-brand: #ffffff; --cta: linear-gradient(100deg, #2a63bd, #4f3dc0); --link: #3437a6; --unit: #4144b9;
+  --pick: #3f49b8; --on-pick: #ffffff; --pick-line: #3f49b8; --accent-ink: #2b2a78; --warn-fill: #c2571a;
+  --r-control: 14px; --r-panel: 22px; --r-chip: 999px; --r-cta: 16px; --shade: rgb(24 28 74 / 0.45);
+}
+@theme inline {
+  --color-ground: var(--ground); --color-surface: var(--surface); --color-sunk: var(--sunk); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-brand: var(--brand); --color-brand-hover: var(--brand-hover); --color-brand-soft: var(--brand-soft); --color-on-brand: var(--on-brand); --color-link: var(--link); --color-unit: var(--unit); --color-solid: var(--solid); --color-pick: var(--pick); --color-on-pick: var(--on-pick); --color-accent-ink: var(--accent-ink);
+  --color-warn: var(--warn); --color-warn-fill: var(--warn-fill); --color-warn-soft: var(--warn-soft); --color-good: var(--good); --color-good-soft: var(--good-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--face), system-ui, sans-serif;
+  --radius-control: var(--r-control); --radius-panel: var(--r-panel); --radius-chip: var(--r-chip); --radius-cta: var(--r-cta);
+}
+@layer base {
+  html { font-family: var(--font-sans); background: var(--page) fixed; color: var(--ink); min-height: 100%; -webkit-text-size-adjust: 100%; }
+  /* Arabic needs more room between lines than Latin at the same size. */
+  body { font-size: 15px; line-height: 1.6; } html[lang="ar"] body { line-height: 1.75; }
+  h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.35; text-wrap: balance; } h2 { font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+  button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; } button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+}
+@layer components {
+  .control { width: 100%; min-height: 44px; padding: 0.45rem 0.75rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: border-color 120ms; }
+  .control:hover { border-color: var(--ink); } .control[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } .control:disabled { background: var(--sunk); color: var(--muted); }
+  .cta { background: var(--cta); color: var(--on-brand); border-radius: var(--r-cta); box-shadow: var(--glow); transition: filter 120ms; } .cta:hover { filter: brightness(1.07) saturate(1.05); }
+  .chip { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 0.4rem; padding: 0 1.05rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-chip); font-weight: 600; white-space: nowrap; } .chip:hover { border-color: var(--line-strong); }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"], .picked { background: var(--pick); color: var(--on-pick); border: 1px solid var(--pick-line); box-shadow: var(--glow); }
+  select.control option { background: var(--solid); color: var(--ink); }
+  .dash { border-top: 1px dashed var(--line-strong); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); }
+  .data { width: 100%; border-collapse: collapse; } .data th { text-align: start; font-weight: 500; font-size: 0.87rem; color: var(--muted); padding: 0.6rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .data td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; } .data tbody tr:last-child td { border-bottom: 0; }
+  .link { color: var(--link); font-weight: 500; text-underline-offset: 4px; } .link:hover { text-decoration: underline; }
+}
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drawer-in { from { transform: translateX(var(--from)); } }
+@keyframes pulse-soft { 50% { opacity: 0.5; } }
+@keyframes brick-in { from { opacity: 0; transform: scaleX(0.4); } }
+@keyframes logo-drop { from { opacity: 0; transform: translateY(-60px); } }
+/* printArea() copies what should be printed into #print-root; everything else is left out. */
+#print-root { display: none; }
+@media print {
+  body { background: #fff; } body.printing > *:not(#print-root) { display: none !important; } .no-print { display: none !important; }
+  #print-root { display: block; color: #000; background: #fff; } #print-root .print-area { max-width: none; padding: 0; max-height: none; overflow: visible; } #print-root :is(p, span, dt, dd, td, th, h1, h2, b, div) { color: #000 !important; } #print-root .panel { border-color: #999; break-inside: avoid; }
+}

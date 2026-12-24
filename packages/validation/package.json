@@ -1,0 +1,4 @@
+{ "name": "@platform/validation", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "@platform/commerce": "workspace:*", "@platform/localization": "workspace:*", "@platform/permissions": "workspace:*", "zod": "^4.6.7" } }

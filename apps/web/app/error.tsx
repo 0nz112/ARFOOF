@@ -1,3 +1,0 @@
-'use client';
-import { useUi } from '@/lib/ui';
-export default function Err({ reset }: { error: Error; reset: () => void }) { const { t } = useUi(); return <main className="grid min-h-dvh place-items-center p-6 text-center"><div><h1 className="text-2xl font-semibold">{t('تعذر عرض الصفحة', 'Could not show this page')}</h1><p className="mt-2 text-muted">{t('تحقق من الاتصال ثم أعد المحاولة.', 'Check your connection and try again.')}</p><button type="button" onClick={reset} className="mt-5 h-11 rounded-lg bg-brand px-5 font-medium text-brand-ink">{t('إعادة المحاولة', 'Try again')}</button></div></main>; }

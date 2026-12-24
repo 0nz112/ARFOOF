@@ -1,0 +1,49 @@
+{
+  "name": "@platform/storefront",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3004",
+    "build": "next build && cp -r .next/static .next/standalone/apps/storefront/.next/static",
+    "start": "node .next/standalone/apps/storefront/server.js",
+    "typecheck": "next typegen && tsc -p ."
+  },
+  "dependencies": {
+    "@platform/localization": "workspace:*",
+    "@platform/permissions": "workspace:*",
+    "@platform/ui": "workspace:*",
+    "@platform/validation": "workspace:*",
+    "@tanstack/react-query": "^5.108.9",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "sharp": "^0.35.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@platform/commerce": "workspace:*",
+    "@platform/themes": "workspace:*",
+    "@fontsource/el-messiri": "^5.2.0",
+    "@fontsource/lalezar": "^5.2.0",
+    "@fontsource/tajawal": "^5.2.0",
+    "@fontsource/baloo-bhaijaan-2": "^5.2.0",
+    "@fontsource/almarai": "^5.2.0",
+    "@fontsource/aref-ruqaa": "^5.2.0",
+    "@fontsource/changa": "^5.2.0",
+    "@fontsource/amiri": "^5.2.0",
+    "@fontsource/markazi-text": "^5.2.0",
+    "@fontsource/rakkas": "^5.2.0",
+    "@fontsource/reem-kufi": "^5.2.0",
+    "@fontsource/noto-kufi-arabic": "^5.2.0",
+    "@fontsource/alexandria": "^5.2.0",
+    "@fontsource/readex-pro": "^5.2.0",
+    "@fontsource/vazirmatn": "^5.2.0",
+    "@fontsource/cairo": "^5.2.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,1 +1,1 @@
-{ "compilerOptions": { "target": "ES2022", "module": "Node16", "moduleResolution": "Node16", "outDir": "dist", "rootDir": "src", "strict": true, "strictPropertyInitialization": false, "esModuleInterop": true, "skipLibCheck": true, "experimentalDecorators": true, "emitDecoratorMetadata": true, "sourceMap": true, "resolveJsonModule": true }, "include": ["src"] }
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "experimentalDecorators": true }, "include": ["src", "scripts", "test"] }

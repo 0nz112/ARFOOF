@@ -1,0 +1,24 @@
+{
+  "name": "@platform/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./admin": "./src/admin.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "bootstrap": "tsx src/cli.ts bootstrap",
+    "migrate": "tsx src/cli.ts migrate",
+    "types": "tsx src/cli.ts types",
+    "erd": "tsx src/cli.ts erd"
+  },
+  "dependencies": {
+    "@platform/permissions": "workspace:*",
+    "kysely": "^0.29.10",
+    "pg": "^8.23.1",
+    "@types/pg": "^8.15.0",
+    "@platform/themes": "workspace:*"
+  }
+}

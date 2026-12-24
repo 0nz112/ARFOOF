@@ -1,2 +1,0 @@
-import Link from 'next/link';
-export default function NotFound() { return <main className="grid min-h-dvh place-items-center p-6 text-center"><div><h1 className="text-2xl font-semibold">الصفحة غير موجودة</h1><p className="mt-2 text-muted">ربما تغير الرابط أو لم يعد المنتج متاحاً. Page not found.</p><Link href="/" className="mt-5 inline-flex h-11 items-center rounded-lg bg-brand px-5 font-medium text-brand-ink">الصفحة الرئيسية</Link></div></main>; }
